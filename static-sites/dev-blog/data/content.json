@@ -1,0 +1,79 @@
+{
+  "generated_at": "2026-12-07T00:47:23.710407+00:00",
+  "posts": [
+    {
+      "title": "Bienvenido a Simple CMS",
+      "slug": "bienvenido-a-simple-cms",
+      "summary": "Publicación de bienvenida gestionada desde SimpleCMS v2.",
+      "content": "Esta es la publicación de bienvenida del sitio. Todo lo que ves aquí se administra desde el Panel: sin tocar código, el equipo decide qué se publica y el generador SSG lo despliega al instante en el DevBlog.",
+      "author": "Equipo editorial",
+      "category": "Plataforma",
+      "status": "PUBLICADO",
+      "is_published": true,
+      "published_at": "2026-12-06T12:00:00+00:00",
+      "created_at": "2026-12-06T12:00:00+00:00"
+    },
+    {
+      "title": "Proyecto Sofi: gestión de lotes y terrenos",
+      "slug": "proyecto-sofi",
+      "summary": "Sistema web con base de datos para control de lotes, ventas y clientes.",
+      "content": "Sofi es un sistema para gestionar la venta de lotes y terrenos: lleva el registro de qué terrenos ya se vendieron, cuáles están libres y guarda la información de los clientes, para mantener la administración clara y ordenada.",
+      "author": "Aaron Santos",
+      "category": "Proyectos",
+      "status": "PUBLICADO",
+      "is_published": true,
+      "published_at": "2026-12-06T12:00:00+00:00",
+      "created_at": "2026-12-06T12:00:00+00:00"
+    },
+    {
+      "title": "EditorConDeshacer.java: pilas en acción",
+      "slug": "editor-con-deshacer",
+      "summary": "Implementación de Stack en Java con exportación a TXT y CSV.",
+      "content": "Implementación de una pila (Stack) en Java para deshacer acciones en un editor de texto, con exportación a TXT y CSV. Una práctica de Estructura de Datos convertida en herramienta útil.",
+      "author": "Aaron Santos",
+      "category": "Java",
+      "status": "PUBLICADO",
+      "is_published": true,
+      "published_at": "2026-12-06T12:00:00+00:00",
+      "created_at": "2026-12-06T12:00:00+00:00"
+    }
+  ],
+  "sections": [
+    {
+      "key_name": "hero",
+      "title": "Tu próxima gran idea empieza aquí",
+      "content": "Presenta tu proyecto con un mensaje claro y atractivo.",
+      "is_active": true
+    },
+    {
+      "key_name": "about",
+      "title": "Sobre Aaron Santos",
+      "content": "Mi enfoque abarca el desarrollo de aplicaciones web con diseño moderno, estructuras de datos avanzadas en Java, análisis y arquitectura de software, así como prototipado de soluciones monetizables.",
+      "is_active": true
+    },
+    {
+      "key_name": "contact",
+      "title": "Contacto",
+      "content": "Invita a tus visitantes a ponerse en contacto contigo.",
+      "is_active": true
+    },
+    {
+      "key_name": "product_hero",
+      "title": "SimpleCMS Cloud — Publica sitios estáticos a velocidad CDN",
+      "content": "Administra tu contenido con control de roles, compila HTML estático seguro sin dependencias en tiempo de ejecución y mide cada visita sin bloquear el render.",
+      "is_active": true
+    },
+    {
+      "key_name": "product_features",
+      "title": "Arquitectura desacoplada lista para producción",
+      "content": "API REST idempotente en FastAPI + PostgreSQL, generador estático autónomo, telemetría con sendBeacon y CDN global con disponibilidad del 100%.",
+      "is_active": true
+    },
+    {
+      "key_name": "cms_landing_hero",
+      "title": "SimpleCMS v2: Contenido editorial con generación estática real",
+      "content": "Inicia sesión según tu rol, gestiona borradores y publicaciones, actualiza secciones de landing y dispara la compilación estática hacia CDN en un clic.",
+      "is_active": true
+    }
+  ]
+}

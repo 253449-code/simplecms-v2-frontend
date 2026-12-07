@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:," />
+<title>SimpleCMS Cloud — Landing de Producto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF7EE; --cream2:#FFF2E5; --navy:#2B2E4A; --navy2:#23263E;
+  --coral:#FF5A36; --coral-d:#E54927; --muted:#666A86; --cardlight:#FAF0E6;
+  --line:rgba(43,46,74,.12); --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--navy);line-height:1.6}
+h1,h2,h3,h4{font-family:'Poppins',sans-serif;line-height:1.2;margin:0}
+a{color:inherit}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.site-header{background:var(--cream);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.site-header-in{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo-text{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.35rem;text-decoration:none}
+.logo-text .dot{color:var(--coral)}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.nav-links a{text-decoration:none;font-weight:600;font-size:.92rem}
+.nav-links a:hover{color:var(--coral)}
+.nav-links a.cta{color:var(--coral)}
+.hero-band{background:linear-gradient(180deg,var(--cream) 0%,var(--cream2) 100%);border-bottom:1px solid var(--line);padding:44px 20px 36px;text-align:center}
+.kicker{display:inline-block;background:var(--navy);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.hero-band h1{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:800;color:var(--coral);letter-spacing:-.5px;margin:14px auto 10px;max-width:840px}
+.hero-band p{color:var(--muted);font-size:1.05rem;max-width:760px;margin:0 auto}
+.live-pill{display:inline-flex;align-items:center;gap:7px;font-size:.76rem;font-weight:600;color:#0C5B3C;background:#D9F5E7;border-radius:999px;padding:4px 12px;margin-top:16px}
+.live-pill i{width:7px;height:7px;border-radius:50%;background:#12B76A;display:inline-block}
+.btn{display:inline-block;padding:12px 24px;background:var(--coral);color:#fff;text-decoration:none;border-radius:9px;font-weight:600;border:0;cursor:pointer;font-size:.95rem}
+.btn:hover{background:var(--coral-d)}
+.btn.navy{background:var(--navy)}
+.btn.navy:hover{background:#1d1f33}
+.btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.btn.small{padding:9px 18px;font-size:.86rem}
+.section{padding:48px 0}
+.section.alt{background:var(--cream2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-title{font-size:1.85rem;font-weight:800;text-align:center;margin-bottom:8px}
+.section-sub{text-align:center;color:var(--muted);max-width:700px;margin:0 auto 30px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{padding:26px 24px;border-radius:var(--radius)}
+.card h3{font-size:1.22rem;font-weight:700;margin-bottom:7px}
+.card p{font-size:.92rem;line-height:1.55;margin:0}
+.card-dark{background:var(--navy);color:#fff}.card-dark p{color:#D1D5DB}
+.card-light{border:2px solid var(--navy);background:transparent}.card-light p{opacity:.88}
+.card-soft{background:var(--cardlight);color:var(--navy)}.card-soft p{color:#55587A}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.tags span{background:var(--navy);color:#fff;padding:3px 11px;border-radius:10px;font-size:.76rem;font-weight:500}
+.card-dark .tags span{background:var(--coral)}
+.center-card{grid-column:1/-1;max-width:520px;margin:0 auto;width:100%}
+.post-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:9px;box-shadow:0 6px 18px rgba(43,46,74,.05)}
+.post-card .meta{font-size:.76rem;color:var(--muted);font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+.post-card h3{font-size:1.18rem}
+.post-card p{color:var(--muted);font-size:.92rem;margin:0;flex:1}
+.post-card button{align-self:flex-start;background:none;border:0;color:var(--coral);font-weight:700;cursor:pointer;padding:6px 0;font-size:.9rem}
+.site-footer{background:var(--navy);color:#D1D5DB;text-align:center;padding:28px 20px;font-size:.86rem}
+.site-footer strong{color:#fff}
+.overlay{position:fixed;inset:0;z-index:90;background:rgba(2,6,23,.72);display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.overlay.show{display:flex}
+.modal{width:100%;max-width:660px;background:#fff;color:var(--navy);border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.4);overflow:hidden}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.modal-head p{font-size:.8rem;color:var(--muted);margin:4px 0 0}
+.modal-body{padding:22px 24px;white-space:pre-wrap;font-size:.96rem;line-height:1.75;color:#3C3F5E}
+.close-btn{background:none;border:0;font-size:1.15rem;cursor:pointer;color:var(--muted);padding:6px 10px}
+@media(max-width:960px){.grid3,.grid2{grid-template-columns:1fr}.center-card{max-width:100%}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-in">
+    <a class="logo-text" href="#top">SimpleCMS<span class="dot">.cloud</span></a>
+    <nav class="nav-links">
+      <a href="#capacidades">Capacidades</a>
+      <a href="#planes">Ediciones</a>
+      <a href="#" data-cta="nav-cms-landing">Plataforma</a>
+      <a href="#" data-cta="nav-dev-blog">DevBlog</a>
+      <a class="cta" href="#" data-cta="nav-console">Probar Consola →</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero-band" id="top">
+  <span class="kicker">Sección CMS · product_hero</span>
+  <h1>SimpleCMS Cloud — Publica sitios estáticos a velocidad CDN</h1>
+  <p>Administra tu contenido con control de roles, compila HTML estático seguro sin dependencias en tiempo de ejecución y mide cada visita sin bloquear el render.</p>
+  <div style="margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <a class="btn" href="#" data-cta="product-start-console">Comenzar con SimpleCMS</a>
+    <a class="btn navy" href="#" data-cta="product-view-demo">Ver sitio generado</a>
+  </div>
+  <div><span class="live-pill"><i></i> Contenido gestionado por CMS · Build 07 dic 2026</span></div>
+</section>
+
+<section class="section" id="capacidades">
+  <div class="wrap">
+    <h2 class="section-title">Arquitectura desacoplada lista para producción</h2>
+    <p class="section-sub">API REST idempotente en FastAPI + PostgreSQL, generador estático autónomo, telemetría con sendBeacon y CDN global con disponibilidad del 100%.</p>
+    <div class="grid3">
+      <div class="card card-soft">
+        <h3>Idempotencia Garantizada</h3>
+        <p>Cabecera <span class="mono">Idempotency-Key</span> en mutaciones críticas para evitar duplicados ante reintentos de red.</p>
+        <div class="tags"><span>HTTP 201</span><span>Replay Safe</span></div>
+      </div>
+      <div class="card card-dark">
+        <h3>Integridad Editorial</h3>
+        <p>Protección contra borrado accidental: solo los borradores devuelven <span class="mono">204 No Content</span>; los publicados responden <span class="mono">409 Conflict</span>.</p>
+        <div class="tags"><span>204</span><span>409 Conflict</span></div>
+      </div>
+      <div class="card card-light">
+        <h3>Telemetría Silenciosa</h3>
+        <p>Captura visitas y clics en CTAs hacia <span class="mono">metrics-service</span> usando <span class="mono">sendBeacon</span> sin afectar la velocidad de carga.</p>
+        <div class="tags"><span>sendBeacon</span><span>Zero-Block</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="planes">
+  <div class="wrap">
+    <h2 class="section-title">Roles listos para tu equipo</h2>
+    <p class="section-sub">Control de acceso granular desde el primer día.</p>
+    <div class="grid3">
+      <div class="card card-light">
+        <h3>Administrador</h3>
+        <p>Publica, archiva, elimina borradores, actualiza secciones de landing y dispara compilaciones SSG.</p>
+        <div style="margin-top:16px"><a class="btn small" href="#" data-cta="plan-admin">Acceder como Admin</a></div>
+      </div>
+      <div class="card card-dark">
+        <h3>Editor</h3>
+        <p>Redacta y prepara borradores sin riesgo de alterar secciones en vivo ni eliminar artículos publicados.</p>
+        <div style="margin-top:16px"><a class="btn small" href="#" data-cta="plan-editor">Acceder como Editor</a></div>
+      </div>
+      <div class="card card-soft">
+        <h3>Lector</h3>
+        <p>Disfruta sitios estáticos ultrarrápidos desde CDN con disponibilidad permanente.</p>
+        <div style="margin-top:16px"><a class="btn small navy" href="#" data-cta="plan-lector">Explorar DevBlog</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contacto">
+  <div class="wrap" style="text-align:center">
+    <h2 class="section-title">Contacto</h2>
+    <p class="section-sub" style="margin-bottom:22px">Invita a tus visitantes a ponerse en contacto contigo.</p>
+    <a class="btn" href="#" data-cta="product-contact-cta">Ir a la Consola de Administración</a>
+  </div>
+</section>
+
+<footer class="site-footer">© 2026 <strong>SimpleCMS Cloud</strong> — Producto Jamstack · Servido estáticamente desde CDN</footer>
+<script>
+(function(){
+  var ENDPOINT = "";
+  var SITE = "product-landing";
+  function sendMetric(payload){
+    if(!ENDPOINT) return;
+    try {
+      var body = JSON.stringify(Object.assign({
+        site: SITE,
+        path: window.location.pathname || "/",
+        referrer: document.referrer || null
+      }, payload));
+      if(navigator.sendBeacon){
+        var blob = new Blob([body], {type: "text/plain;charset=UTF-8"});
+        if(navigator.sendBeacon(ENDPOINT, blob)) return;
+      }
+      if(window.fetch){
+        fetch(ENDPOINT, {
+          method: "POST",
+          headers: {"Content-Type": "text/plain;charset=UTF-8"},
+          body: body,
+          keepalive: true,
+          mode: "cors"
+        }).catch(function(){});
+      }
+    } catch(_e) {}
+  }
+  window.__cmsTrack = sendMetric;
+  if(document.readyState === "complete"){ sendMetric({event_type: "pageview"}); }
+  else { window.addEventListener("load", function(){ sendMetric({event_type: "pageview"}); }); }
+  document.addEventListener("click", function(e){
+    var el = e.target && e.target.closest ? e.target.closest("[data-cta]") : null;
+    if(el){
+      sendMetric({event_type: "cta_click", cta_name: el.getAttribute("data-cta")});
+    }
+  });
+})();
+</script>
+</body>
+</html>

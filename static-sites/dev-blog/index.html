@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:," />
+<title>Aaron Santos.dev — DevBlog Estático · SimpleCMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --cream:#FFF7EE; --cream2:#FFF2E5; --navy:#2B2E4A; --navy2:#23263E;
+  --coral:#FF5A36; --coral-d:#E54927; --muted:#666A86; --cardlight:#FAF0E6;
+  --line:rgba(43,46,74,.12); --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--navy);line-height:1.6}
+h1,h2,h3,h4{font-family:'Poppins',sans-serif;line-height:1.2;margin:0}
+a{color:inherit}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.site-header{background:var(--cream);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.site-header-in{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo-text{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.35rem;text-decoration:none}
+.logo-text .dot{color:var(--coral)}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.nav-links a{text-decoration:none;font-weight:600;font-size:.92rem}
+.nav-links a:hover{color:var(--coral)}
+.nav-links a.cta{color:var(--coral)}
+.hero-band{background:linear-gradient(180deg,var(--cream) 0%,var(--cream2) 100%);border-bottom:1px solid var(--line);padding:44px 20px 36px;text-align:center}
+.kicker{display:inline-block;background:var(--navy);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.hero-band h1{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:800;color:var(--coral);letter-spacing:-.5px;margin:14px auto 10px;max-width:840px}
+.hero-band p{color:var(--muted);font-size:1.05rem;max-width:760px;margin:0 auto}
+.live-pill{display:inline-flex;align-items:center;gap:7px;font-size:.76rem;font-weight:600;color:#0C5B3C;background:#D9F5E7;border-radius:999px;padding:4px 12px;margin-top:16px}
+.live-pill i{width:7px;height:7px;border-radius:50%;background:#12B76A;display:inline-block}
+.btn{display:inline-block;padding:12px 24px;background:var(--coral);color:#fff;text-decoration:none;border-radius:9px;font-weight:600;border:0;cursor:pointer;font-size:.95rem}
+.btn:hover{background:var(--coral-d)}
+.btn.navy{background:var(--navy)}
+.btn.navy:hover{background:#1d1f33}
+.btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.btn.small{padding:9px 18px;font-size:.86rem}
+.section{padding:48px 0}
+.section.alt{background:var(--cream2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-title{font-size:1.85rem;font-weight:800;text-align:center;margin-bottom:8px}
+.section-sub{text-align:center;color:var(--muted);max-width:700px;margin:0 auto 30px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{padding:26px 24px;border-radius:var(--radius)}
+.card h3{font-size:1.22rem;font-weight:700;margin-bottom:7px}
+.card p{font-size:.92rem;line-height:1.55;margin:0}
+.card-dark{background:var(--navy);color:#fff}.card-dark p{color:#D1D5DB}
+.card-light{border:2px solid var(--navy);background:transparent}.card-light p{opacity:.88}
+.card-soft{background:var(--cardlight);color:var(--navy)}.card-soft p{color:#55587A}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.tags span{background:var(--navy);color:#fff;padding:3px 11px;border-radius:10px;font-size:.76rem;font-weight:500}
+.card-dark .tags span{background:var(--coral)}
+.center-card{grid-column:1/-1;max-width:520px;margin:0 auto;width:100%}
+.post-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:9px;box-shadow:0 6px 18px rgba(43,46,74,.05)}
+.post-card .meta{font-size:.76rem;color:var(--muted);font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+.post-card h3{font-size:1.18rem}
+.post-card p{color:var(--muted);font-size:.92rem;margin:0;flex:1}
+.post-card button{align-self:flex-start;background:none;border:0;color:var(--coral);font-weight:700;cursor:pointer;padding:6px 0;font-size:.9rem}
+.site-footer{background:var(--navy);color:#D1D5DB;text-align:center;padding:28px 20px;font-size:.86rem}
+.site-footer strong{color:#fff}
+.overlay{position:fixed;inset:0;z-index:90;background:rgba(2,6,23,.72);display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.overlay.show{display:flex}
+.modal{width:100%;max-width:660px;background:#fff;color:var(--navy);border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.4);overflow:hidden}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.modal-head p{font-size:.8rem;color:var(--muted);margin:4px 0 0}
+.modal-body{padding:22px 24px;white-space:pre-wrap;font-size:.96rem;line-height:1.75;color:#3C3F5E}
+.close-btn{background:none;border:0;font-size:1.15rem;cursor:pointer;color:var(--muted);padding:6px 10px}
+@media(max-width:960px){.grid3,.grid2{grid-template-columns:1fr}.center-card{max-width:100%}}
+
+.about-section{padding:52px 0 30px}
+.about-grid{display:grid;grid-template-columns:230px 1fr 310px;gap:28px;align-items:center}
+.avatar-card{aspect-ratio:1;border-radius:var(--radius);background:linear-gradient(135deg,#2B2E4A,#FF5A36);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 14px 34px rgba(43,46,74,.2);padding:20px;text-align:center}
+.avatar-initials{width:92px;height:92px;border-radius:50%;background:rgba(255,255,255,.15);border:3px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:800;font-size:2rem;margin-bottom:10px}
+.about-info h2{font-size:1.9rem;margin-bottom:14px}
+.about-info p{color:var(--muted);margin:0 0 12px}
+.skills-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.skills-list span{background:var(--navy);color:#fff;padding:4px 12px;border-radius:8px;font-size:.78rem;font-weight:500}
+.dev-card{background:var(--navy);color:#fff;padding:28px;border-radius:var(--radius);box-shadow:0 12px 30px rgba(43,46,74,.2)}
+.dev-card h3{font-size:1.22rem;margin-bottom:5px}
+.dev-card .role{color:var(--coral);font-weight:600;margin:0 0 14px}
+.dev-card .loc{font-size:.9rem;color:#D1D5DB;margin:0 0 6px}
+@media(max-width:1020px){.about-grid{grid-template-columns:1fr;text-align:center}.avatar-card{max-width:230px;margin:0 auto;width:100%}.skills-list{justify-content:center}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-in">
+    <a class="logo-text" href="#top">Aaron Santos<span class="dot">.dev</span></a>
+    <nav class="nav-links">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#galeria">Galería</a>
+      <a href="#publicaciones">Publicaciones</a>
+      <a href="#" data-cta="nav-cms-landing">Plataforma</a>
+      <a href="#" data-cta="nav-product-landing">Producto</a>
+      <a class="cta" href="#" data-cta="nav-admin-console">Acceder al panel →</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero-band" id="top">
+  <span class="kicker">Sección · hero</span>
+  <h1>Tu próxima gran idea empieza aquí</h1>
+  <p>Presenta tu proyecto con un mensaje claro y atractivo.</p>
+  <div><span class="live-pill"><i></i> Sitio estático SSG · CDN autónomo · Compilado 07 dic 2026</span></div>
+</section>
+
+<div class="wrap">
+  <section class="about-section" id="sobre-mi">
+    <div class="about-grid">
+      <div class="avatar-card">
+        <div class="avatar-initials">AS</div>
+        <strong>Aaron Santos</strong>
+        <span style="font-size:.82rem;opacity:.88">IT2iD · UPChiapas</span>
+      </div>
+      <div class="about-info">
+        <h2>Sobre Aaron Santos</h2>
+        <p>Soy estudiante de <strong>Ingeniería en Tecnologías de la Información e Innovación Digital</strong> en la Universidad Politécnica de Chiapas.</p>
+        <p>Mi enfoque abarca el desarrollo de aplicaciones web con diseño moderno, estructuras de datos avanzadas en Java, análisis y arquitectura de software, así como prototipado de soluciones monetizables.</p>
+        <div class="skills-list">
+          <span>Java / OOP</span><span>HTML5 / CSS3 / JS ES6</span><span>AWS Cloud</span><span>Estructura de Datos</span><span>UI/UX Design</span><span>PostgreSQL / BD</span>
+        </div>
+        <div style="margin-top:20px"><a class="btn" href="#proyectos" data-cta="ver-proyectos">Ver mis proyectos</a></div>
+      </div>
+      <div class="dev-card">
+        <h3>Aaron Enrique Santos Jiménez</h3>
+        <p class="role">Software Engineer Student</p>
+        <p class="loc">Suchiapa, Chiapas, México</p>
+        <p class="loc">UPChiapas (IT2iD)</p>
+        <a class="btn small" href="#galeria" style="margin-top:12px" data-cta="ver-galeria">Ver galería de proyectos</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="section" id="proyectos" style="padding-top:10px">
+  <div class="wrap">
+    <h2 class="section-title">Cursos que he completado</h2>
+    <p class="section-sub">La base de este portafolio: lo aprendido en clase, publicado con SimpleCMS.</p>
+    <div class="grid2">
+      <div class="card card-light"><h3>Básico de Kotlin</h3><p>Lo básico del lenguaje. Aquí aprendí cómo armar pantallas y darle lógica a los botones para hacer apps sencillas en Android Studio.</p></div>
+      <div class="card card-dark"><h3>Redes con Cisco</h3><p>Todo lo de configurar routers, switches y entender cómo se comunican las computadoras. Hicimos mucha práctica en simuladores.</p></div>
+      <div class="card card-light center-card"><h3>Fundamentos de AWS</h3><p>Para entender cómo funciona la nube de Amazon, cómo levantar servidores virtuales y guardar cosas en bases de datos por internet.</p></div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:52px">Lo que he hecho</h2>
+    <p class="section-sub">Proyectos reales del DevBlog de Aaron.</p>
+    <div class="grid3">
+      <div class="card card-soft"><h3>Proyecto “Sofi”</h3><p>Es un sistema que armamos para gestionar la venta de lotes y terrenos. Sirve para llevar el registro de qué terrenos ya se vendieron, cuáles están libres y guardar la info de los clientes.</p><div class="tags"><span>Web</span><span>Base de Datos</span></div></div>
+      <div class="card card-dark"><h3>App: Número Mágico</h3><p>Una app para celular bien sencilla que hicimos en clase. La app escoge un número al azar y tú tienes que adivinarlo. Sirvió para entender botones, textos y la lógica detrás en el celular.</p><div class="tags"><span>Móvil</span><span>Android</span></div></div>
+      <div class="card card-soft"><h3>Gestión y Venta de Proyectos</h3><p>En la carrera no todo es tirar código. También hemos practicado cómo ir con un cliente, preguntarle qué necesita realmente (levantamiento de requerimientos) y cómo venderle la idea del proyecto.</p><div class="tags"><span>Análisis</span><span>Requerimientos</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="galeria">
+  <div class="wrap">
+    <h2 class="section-title">Galería &amp; demos de proyectos</h2>
+    <p class="section-sub">Prototipos y prácticas realizadas en la Universidad Politécnica de Chiapas.</p>
+    <div class="grid3">
+      <div class="card card-light"><h3>EditorConDeshacer.java</h3><p>Implementación de pila (Stack) para deshacer acciones en un editor de texto, con exportación a TXT/CSV.</p><div class="tags"><span>Java</span><span>Estructura</span><span>Stack</span></div></div>
+      <div class="card card-dark"><h3>SoporteTecnico.java</h3><p>Simulación de tickets FIFO con ArrayDeque y tiempos estimados de atención.</p><div class="tags"><span>Java</span><span>Cola FIFO</span></div></div>
+      <div class="card card-light"><h3>Propuesta Pizzería Local</h3><p>Análisis de requerimientos y prototipo monetizable para clientes locales.</p><div class="tags"><span>Análisis</span><span>UI/UX</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="publicaciones">
+  <div class="wrap">
+    <h2 class="section-title">Publicaciones recientes</h2>
+    <p class="section-sub">Artículos generados estáticamente desde SimpleCMS Core API mediante ssg-page-builder.</p>
+    <div class="grid3" id="blogPosts">
+      <article class="post-card">
+  <span class="meta">Plataforma · Equipo editorial · 06 dic 2026</span>
+  <h3>Bienvenido a Simple CMS</h3>
+  <p>Publicación de bienvenida gestionada desde SimpleCMS v2.</p>
+  <button type="button" data-read-idx="0">Leer publicación →</button>
+</article>
+<article class="post-card">
+  <span class="meta">Proyectos · Aaron Santos · 06 dic 2026</span>
+  <h3>Proyecto Sofi: gestión de lotes y terrenos</h3>
+  <p>Sistema web con base de datos para control de lotes, ventas y clientes.</p>
+  <button type="button" data-read-idx="1">Leer publicación →</button>
+</article>
+<article class="post-card">
+  <span class="meta">Java · Aaron Santos · 06 dic 2026</span>
+  <h3>EditorConDeshacer.java: pilas en acción</h3>
+  <p>Implementación de Stack en Java con exportación a TXT y CSV.</p>
+  <button type="button" data-read-idx="2">Leer publicación →</button>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="contacto">
+  <div class="wrap" style="text-align:center">
+    <h2 class="section-title">Contacto</h2>
+    <p class="section-sub" style="margin-bottom:22px">Invita a tus visitantes a ponerse en contacto contigo.</p>
+    <a class="btn navy" href="#" data-cta="contacto-panel">Soy del equipo — entrar al Panel</a>
+  </div>
+</section>
+
+<footer class="site-footer">© 2026 <strong>Aaron Enrique Santos Jiménez</strong> — DevBlog Personal · UPChiapas · Generado por <strong>SimpleCMS SSG</strong></footer>
+
+<div class="overlay" id="readOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div><h3 id="readTitle">Publicación</h3><p id="readMeta"></p></div>
+      <button class="close-btn" type="button" id="closeModal" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="modal-body" id="readBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var ENDPOINT = "";
+  var SITE = "dev-blog";
+  function sendMetric(payload){
+    if(!ENDPOINT) return;
+    try {
+      var body = JSON.stringify(Object.assign({
+        site: SITE,
+        path: window.location.pathname || "/",
+        referrer: document.referrer || null
+      }, payload));
+      if(navigator.sendBeacon){
+        var blob = new Blob([body], {type: "text/plain;charset=UTF-8"});
+        if(navigator.sendBeacon(ENDPOINT, blob)) return;
+      }
+      if(window.fetch){
+        fetch(ENDPOINT, {
+          method: "POST",
+          headers: {"Content-Type": "text/plain;charset=UTF-8"},
+          body: body,
+          keepalive: true,
+          mode: "cors"
+        }).catch(function(){});
+      }
+    } catch(_e) {}
+  }
+  window.__cmsTrack = sendMetric;
+  if(document.readyState === "complete"){ sendMetric({event_type: "pageview"}); }
+  else { window.addEventListener("load", function(){ sendMetric({event_type: "pageview"}); }); }
+  document.addEventListener("click", function(e){
+    var el = e.target && e.target.closest ? e.target.closest("[data-cta]") : null;
+    if(el){
+      sendMetric({event_type: "cta_click", cta_name: el.getAttribute("data-cta")});
+    }
+  });
+})();
+</script>
+<script>
+(function(){
+  var POSTS = [{"title": "Bienvenido a Simple CMS", "slug": "bienvenido-a-simple-cms", "author": "Equipo editorial", "category": "Plataforma", "content": "Esta es la publicación de bienvenida del sitio. Todo lo que ves aquí se administra desde el Panel: sin tocar código, el equipo decide qué se publica y el generador SSG lo despliega al instante en el DevBlog.", "date": "06 dic 2026"}, {"title": "Proyecto Sofi: gestión de lotes y terrenos", "slug": "proyecto-sofi", "author": "Aaron Santos", "category": "Proyectos", "content": "Sofi es un sistema para gestionar la venta de lotes y terrenos: lleva el registro de qué terrenos ya se vendieron, cuáles están libres y guarda la información de los clientes, para mantener la administración clara y ordenada.", "date": "06 dic 2026"}, {"title": "EditorConDeshacer.java: pilas en acción", "slug": "editor-con-deshacer", "author": "Aaron Santos", "category": "Java", "content": "Implementación de una pila (Stack) en Java para deshacer acciones en un editor de texto, con exportación a TXT y CSV. Una práctica de Estructura de Datos convertida en herramienta útil.", "date": "06 dic 2026"}];
+  var overlay = document.getElementById("readOverlay");
+  document.querySelectorAll("[data-read-idx]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var p = POSTS[Number(btn.getAttribute("data-read-idx"))];
+      if(!p) return;
+      document.getElementById("readTitle").textContent = p.title;
+      document.getElementById("readMeta").textContent = p.category + " · " + p.author + " · " + p.date + " · /" + p.slug;
+      document.getElementById("readBody").textContent = p.content;
+      overlay.classList.add("show");
+      if(window.__cmsTrack) window.__cmsTrack({event_type: "post_read", post_slug: p.slug, path: "/posts/" + p.slug});
+    });
+  });
+  document.getElementById("closeModal").addEventListener("click", function(){ overlay.classList.remove("show"); });
+  overlay.addEventListener("mousedown", function(e){ if(e.target === overlay) overlay.classList.remove("show"); });
+})();
+</script>
+</body>
+</html>

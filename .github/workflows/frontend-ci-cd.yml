@@ -1,0 +1,64 @@
+name: Frontend CI/CD - Admin Console & Static Sites
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies (cms-admin-console)
+        working-directory: apps/cms-admin-console
+        run: npm install
+
+      - name: Build production bundle (cms-admin-console)
+        working-directory: apps/cms-admin-console
+        env:
+          VITE_CMS_API_URL: ${{ vars.VITE_CMS_API_URL || 'https://your-cms-core-api.onrender.com' }}
+          VITE_METRICS_API_URL: ${{ vars.VITE_METRICS_API_URL || 'https://your-metrics-service.onrender.com' }}
+          VITE_SSG_BUILDER_URL: ${{ vars.VITE_SSG_BUILDER_URL || 'https://your-ssg-page-builder.onrender.com' }}
+          VITE_CMS_LANDING_URL: ${{ vars.VITE_CMS_LANDING_URL || '#' }}
+          VITE_DEV_BLOG_URL: ${{ vars.VITE_DEV_BLOG_URL || '#' }}
+          VITE_PRODUCT_LANDING_URL: ${{ vars.VITE_PRODUCT_LANDING_URL || '#' }}
+        run: npm run build
+
+      - name: Verify static sites artifacts
+        run: |
+          test -f static-sites/cms-landing/index.html
+          test -f static-sites/dev-blog/index.html
+          test -f static-sites/dev-blog/data/content.json
+          test -f static-sites/product-landing/index.html
+
+  deploy-vercel-hooks:
+    needs: build-and-verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel Deploy Hooks (if configured)
+        env:
+          VERCEL_DEPLOY_HOOK_ADMIN_CONSOLE: ${{ secrets.VERCEL_DEPLOY_HOOK_ADMIN_CONSOLE }}
+          VERCEL_DEPLOY_HOOK_CMS_LANDING: ${{ secrets.VERCEL_DEPLOY_HOOK_CMS_LANDING }}
+          VERCEL_DEPLOY_HOOK_DEV_BLOG: ${{ secrets.VERCEL_DEPLOY_HOOK_DEV_BLOG }}
+          VERCEL_DEPLOY_HOOK_PRODUCT_LANDING: ${{ secrets.VERCEL_DEPLOY_HOOK_PRODUCT_LANDING }}
+        run: |
+          for hook in \
+            "$VERCEL_DEPLOY_HOOK_ADMIN_CONSOLE" \
+            "$VERCEL_DEPLOY_HOOK_CMS_LANDING" \
+            "$VERCEL_DEPLOY_HOOK_DEV_BLOG" \
+            "$VERCEL_DEPLOY_HOOK_PRODUCT_LANDING"; do
+            if [ -n "$hook" ]; then
+              curl -fsS -X POST "$hook"
+            fi
+          done

@@ -1,0 +1,36 @@
+name: SSG Deploy Sync
+
+on:
+  workflow_dispatch:
+    inputs:
+      trigger_source:
+        description: "Origen del disparo SSG"
+        required: false
+        default: "simplecms-v2-frontend:manual"
+  repository_dispatch:
+    types: [ssg-rebuild]
+
+jobs:
+  trigger-ssg:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger ssg-page-builder
+        env:
+          SSG_BUILDER_URL: ${{ secrets.SSG_BUILDER_URL }}
+          SSG_SERVICE_TOKEN: ${{ secrets.SSG_SERVICE_TOKEN }}
+          TRIGGER_SOURCE: ${{ github.event.inputs.trigger_source || 'simplecms-v2-frontend:dispatch' }}
+        run: |
+          if [ -z "$SSG_BUILDER_URL" ]; then
+            echo "SSG_BUILDER_URL secret not set; skipping remote SSG trigger."
+            exit 0
+          fi
+
+          IDEMPOTENCY_KEY=$(python3 -c 'import uuid; print(uuid.uuid4())')
+          HEADERS=(-H "Content-Type: application/json" -H "Idempotency-Key: $IDEMPOTENCY_KEY")
+          if [ -n "$SSG_SERVICE_TOKEN" ]; then
+            HEADERS+=(-H "X-Service-Token: $SSG_SERVICE_TOKEN")
+          fi
+
+          curl -fsS -X POST "${SSG_BUILDER_URL%/}/api/v1/build" \
+            "${HEADERS[@]}" \
+            -d "{\"trigger_source\": \"${TRIGGER_SOURCE}\"}"
